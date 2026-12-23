@@ -1,0 +1,18 @@
+'use client';
+import {FormEvent,useState} from 'react';
+import Link from 'next/link';
+
+type Inquiry = {name:string;email:string;company:string;country:string;service:string;message:string;website:string};
+const initial:Inquiry={name:'',email:'',company:'',country:'',service:'general',message:'',website:''};
+const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:8000';
+export default function InquiryForm(){
+ const [form,setForm]=useState<Inquiry>(initial);const [busy,setBusy]=useState(false);const [notice,setNotice]=useState('');const [ok,setOk]=useState(false);
+ const update=(key:keyof Inquiry,value:string)=>setForm(x=>({...x,[key]:value}));
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setNotice('');setOk(false);try{
+  const response=await fetch(`${API}/api/inquiries/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});
+  if(!response.ok)throw Error(response.status===429?'Too many requests. Please try later.':'Submission failed. Please review your details and retry.');
+  setOk(true);setNotice('Thank you — your inquiry has been received.');setForm(initial);
+ }catch(err){setNotice(err instanceof Error?err.message:'Network error. Please try again.')}finally{setBusy(false)}}
+ return <form onSubmit={submit} className="bg-white border border-[#d9e5e0] p-7 md:p-9 space-y-5"><h2 className="text-2xl font-extrabold">Business inquiry</h2><div className="grid md:grid-cols-2 gap-4"><label className="text-xs font-bold">Full name *<input className="input mt-2" required maxLength={100} value={form.name} onChange={e=>update('name',e.target.value)}/></label><label className="text-xs font-bold">Business email *<input className="input mt-2" type="email" required maxLength={254} value={form.email} onChange={e=>update('email',e.target.value)}/></label></div><div className="grid md:grid-cols-2 gap-4"><label className="text-xs font-bold">Company<input className="input mt-2" maxLength={150} value={form.company} onChange={e=>update('company',e.target.value)}/></label><label className="text-xs font-bold">Country<input className="input mt-2" maxLength={100} value={form.country} onChange={e=>update('country',e.target.value)}/></label></div><label className="block text-xs font-bold">Service interest<select className="input mt-2" value={form.service} onChange={e=>update('service',e.target.value)}><option value="general">General inquiry</option><option value="admissions">Admissions outsourcing</option><option value="accounting">Accounting outsourcing</option><option value="it">IT & technology solutions</option><option value="kpo">Knowledge Process Outsourcing</option><option value="transaction">Transaction Processing</option><option value="ai">Agentic AI</option></select></label><label className="block text-xs font-bold">Project details *<textarea className="input mt-2 min-h-35" required minLength={10} maxLength={3000} value={form.message} onChange={e=>update('message',e.target.value)} placeholder="Tell us about the workflow or service you're exploring"/></label><div className="hidden" aria-hidden="true"><label>Leave this empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>update('website',e.target.value)}/></label></div><p className="text-xs leading-5 text-slate-500">Your details will be used to respond to this inquiry. See the <Link href="/privacy" className="underline">draft privacy notice</Link>. Please avoid including sensitive personal or financial data.</p><button disabled={busy} className="btn disabled:opacity-50" type="submit">{busy?'Sending…':'Send inquiry →'}</button>{notice&&<p role="status" className={`text-sm ${ok?'text-emerald-700':'text-red-700'}`}>{notice}</p>}</form>
+}
+

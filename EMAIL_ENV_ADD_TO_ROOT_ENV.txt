@@ -1,0 +1,11 @@
+# Add to project root .env ONLY after confirming your business mailbox:
+# RTC_NOTIFICATION_EMAIL=operations@your-verified-domain.com
+# DEFAULT_FROM_EMAIL=notifications@your-verified-domain.com
+# EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+# EMAIL_HOST=your-smtp-host.example
+# EMAIL_PORT=587
+# EMAIL_HOST_USER=your-smtp-username
+# EMAIL_HOST_PASSWORD=your-smtp-app-password
+# EMAIL_USE_TLS=1
+# EMAIL_USE_SSL=0
+# Never commit the .env to Git. No emails are sent unless recipient is configured.

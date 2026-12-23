@@ -1,0 +1,5 @@
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import {getArticles} from '@/lib/api';
+export const metadata:Metadata={title:'Insights'};
+export default async function Insights(){const articles=await getArticles();return <main className="containerx py-22 min-h-[65vh]"><p className="eyebrow">Knowledge & Perspectives</p><h1 className="text-5xl font-extrabold mt-4">RTC Insights</h1><p className="text-slate-600 mt-5 max-w-2xl leading-8">Research notes and business process perspectives published by the RTC team.</p><div className="grid md:grid-cols-3 gap-5 mt-12">{articles.length?articles.map(a=><Link className="service-card" href={`/insights/${a.slug}`} key={a.slug}><span className="eyebrow">Insight</span><h2 className="text-2xl font-bold mt-6">{a.title}</h2><p className="text-sm text-slate-600 leading-7 mt-4">{a.excerpt}</p><span className="block text-sm mt-6 font-bold text-emerald-700">Read article →</span></Link>):<p className="service-card text-slate-600">No articles have been published yet.</p>}</div></main>}

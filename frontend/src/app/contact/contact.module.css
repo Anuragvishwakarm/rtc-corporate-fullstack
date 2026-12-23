@@ -1,0 +1,29 @@
+.contactPage{background:linear-gradient(135deg,#f2f7f6 0%,#fff 55%);min-height:650px;padding:90px 0 110px;color:#132934}
+.container{width:min(1180px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:76px;align-items:start}
+.intro{padding-top:28px;min-width:0}
+.intro h1{font-size:clamp(38px,4.2vw,60px);letter-spacing:-2.1px;line-height:1.13;margin:22px 0 25px;max-width:560px}
+.lead{font-size:16px;line-height:1.95;color:#58707b;max-width:530px;margin:0}
+.infoPanel{margin-top:42px;border:1px solid #dce6e6;border-left:4px solid #18b8a2;padding:23px 25px;background:#fff;border-radius:0 9px 9px 0;box-shadow:0 12px 35px #0a35410a}
+.infoLabel{display:block;color:#128e7f;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;font-weight:800;margin-bottom:10px}
+.infoPanel p{margin:0;color:#4c6570;font-size:14px;line-height:1.8}
+.verificationNote{color:#6e838b;font-size:12px;line-height:1.8;max-width:520px;margin-top:25px}
+.formArea{min-width:0}
+.formArea :global(form){display:flex;flex-direction:column;gap:20px;background:#fff;border:1px solid #dbe6e3;border-radius:14px;padding:clamp(25px,3.5vw,43px);box-shadow:0 24px 75px #0c354019}
+.formArea :global(form h2){margin:0 0 4px;font-size:26px;letter-spacing:-.6px;line-height:1.25;color:#102e3a}
+.formArea :global(form > div.grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.formArea :global(form label){display:block;font-size:12px;font-weight:750;color:#28424e;line-height:1.6;min-width:0}
+.formArea :global(form input),.formArea :global(form select),.formArea :global(form textarea){display:block;width:100%;min-width:0;padding:13px 14px;margin-top:8px;border:1px solid #cbdad9;border-radius:7px;background:#fff;color:#132934;font:inherit;font-size:14px;font-weight:400;outline:none;transition:border-color .2s,box-shadow .2s}
+.formArea :global(form textarea){min-height:145px;resize:vertical}
+.formArea :global(form input:focus),.formArea :global(form select:focus),.formArea :global(form textarea:focus){border-color:#0d9b87;box-shadow:0 0 0 3px #17bca628}
+.formArea :global(form input:focus-visible),.formArea :global(form select:focus-visible),.formArea :global(form textarea:focus-visible){outline:2px solid #0d9b87;outline-offset:1px}
+.formArea :global(form > div.hidden){display:none!important}
+.formArea :global(form p){font-size:12px;line-height:1.8;color:#657b85;margin:0}
+.formArea :global(form p a){text-decoration:underline;text-underline-offset:3px;color:#087e70}
+.formArea :global(form button[type='submit']){background:#0b3441;color:#fff;font-size:13px;font-weight:800;border:0;border-radius:7px;min-height:50px;padding:15px 23px;cursor:pointer;align-self:flex-start;transition:background .2s,transform .2s}
+.formArea :global(form button[type='submit']:hover){background:#0e6e6e;transform:translateY(-1px)}
+.formArea :global(form button[type='submit']:focus-visible){outline:3px solid #12ac98;outline-offset:3px}
+.formArea :global(form button:disabled){opacity:.55;cursor:not-allowed;transform:none}
+.formArea :global(form p[role='status']){font-weight:700}
+@media(max-width:900px){.contactPage{padding:65px 0 80px}.container{grid-template-columns:1fr;gap:38px}.intro{padding-top:0}.intro h1{max-width:750px}.lead{max-width:750px}.infoPanel{margin-top:25px}}
+@media(max-width:540px){.container{width:calc(100% - 32px)}.contactPage{padding:42px 0 60px}.intro h1{font-size:37px;letter-spacing:-1.1px}.formArea :global(form){padding:23px 17px;border-radius:10px;gap:18px}.formArea :global(form > div.grid){grid-template-columns:1fr;gap:18px}.formArea :global(form button[type='submit']){width:100%}}
+@media(prefers-reduced-motion:reduce){.formArea :global(form button),.formArea :global(form input),.formArea :global(form select),.formArea :global(form textarea){transition:none}}

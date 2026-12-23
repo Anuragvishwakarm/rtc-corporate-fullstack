@@ -1,0 +1,42 @@
+# Example deployment topology, not a complete public hosting solution.
+# Put a TLS-terminating, trusted reverse proxy in front of these services.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rtc}
+      POSTGRES_USER: ${POSTGRES_USER:-rtcuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password required}
+    volumes:
+      - prod_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rtcuser} -d ${POSTGRES_DB:-rtc}"]
+      interval: 10s
+      retries: 12
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env.production
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "/app/entrypoint.prod.sh"]
+    expose:
+      - "8000"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Public API URL required}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://backend:8000
+    depends_on:
+      - backend
+    expose:
+      - "3000"
+volumes:
+  prod_db:
+

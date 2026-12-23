@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';
+import {getArticle} from '@/lib/api';
+export default async function ArticlePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const article=await getArticle(slug);if(!article)notFound();return <main className="containerx py-20 min-h-[65vh]"><article className="max-w-3xl"><p className="eyebrow">RTC Insights</p><h1 className="text-4xl md:text-5xl font-extrabold mt-5">{article.title}</h1><p className="text-slate-600 text-lg leading-8 mt-6">{article.excerpt}</p><div className="mt-9 pt-7 border-t border-slate-200 whitespace-pre-wrap text-slate-700 leading-8">{article.body}</div></article></main>}

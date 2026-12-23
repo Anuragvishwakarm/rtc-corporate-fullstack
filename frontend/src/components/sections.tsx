@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import type {Service} from '../lib/content';
+
+export function Eyebrow({children}:{children:React.ReactNode}){return <span className="eyebrow"><span className="eyebrow-line"/>{children}</span>}
+export function Status({value}:{value:string}){return <span className={'status '+(value==='Concept / R&D'?'concept':'planned')}>{value}</span>}
+export function PageHero({eyebrow,title,description}:{eyebrow:string,title:string,description:string}){return <section className="page-hero"><div className="container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p></div><div className="hero-grid" aria-hidden="true"/></section>}
+export function ServiceCard({service}:{service:Service}){return <article className="service-card"><div className="service-top"><span className="service-number">{service.number} / 03</span><span aria-hidden className="card-arrow">↗</span></div><div><span className="card-kicker">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.summary}</p></div><div className="service-card-bottom"><Status value={service.status}/><Link href={'/services/'+service.slug} aria-label={'Explore '+service.title}>Explore <span aria-hidden>→</span></Link></div></article>}
+export function CTA({title='Let’s understand your business challenge.',description='Tell us what you are trying to improve. We can discuss the right next steps without assuming a solution in advance.'}:{title?:string,description?:string}){return <section className="cta-wrap"><div className="container"><div className="cta-panel"><div><Eyebrow>Start a conversation</Eyebrow><h2>{title}</h2><p>{description}</p></div><Link className="btn btn-light" href="/contact">Contact RTC <span aria-hidden>↗</span></Link></div></div></section>}

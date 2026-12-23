@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% block title %}RTC Business Dashboard | {{ block.super }}{% endblock %}
+{% block content %}
+<style>
+.rtc-dash{max-width:1150px;color:#20343d;font-family:system-ui,sans-serif}.rtc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}.rtc-card{padding:21px;border:1px solid #dce7e8;border-radius:10px;background:#fff}.rtc-card b{font-size:28px;display:block;color:#123a43;margin:8px 0}.rtc-card small{color:#526c73}.rtc-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:20px}.rtc-panel{padding:20px;border:1px solid #dce7e8;border-radius:10px;background:#fff}.rtc-panel h2{font-size:18px;margin:0 0 18px;color:#123a43}.rtc-row{margin:12px 0}.rtc-meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.rtc-bar{background:#ebf3f3;border-radius:5px;height:9px;overflow:hidden}.rtc-fill{height:100%;background:#129a86;border-radius:5px}.rtc-note{color:#586d76;font-size:13px;margin:20px 0}
+</style>
+<div class="rtc-dash">
+<h1>RTC Business Dashboard</h1>
+<p>Reports calculated from current PostgreSQL inquiry and RFP records. No sample figures.</p>
+<form method="get"><label for="period">Period: </label><select id="period" name="period">
+<option value="7" {% if period == '7' %}selected{% endif %}>Last 7 days</option>
+<option value="30" {% if period == '30' %}selected{% endif %}>Last 30 days</option>
+<option value="90" {% if period == '90' %}selected{% endif %}>Last 90 days</option>
+<option value="all" {% if period == 'all' %}selected{% endif %}>All time</option>
+</select> <button type="submit">Apply</button></form>
+<div class="rtc-cards">
+<div class="rtc-card"><small>Total inquiries</small><b>{{ total }}</b></div>
+<div class="rtc-card"><small>New leads</small><b>{{ new_count }}</b></div>
+<div class="rtc-card"><small>Qualified</small><b>{{ qualified_count }}</b></div>
+<div class="rtc-card"><small>RFP requests</small><b>{{ rfp_count }}</b></div>
+<div class="rtc-card"><small>Proposals sent</small><b>{{ proposal_count }}</b></div>
+<div class="rtc-card"><small>Won</small><b>{{ won_count }}</b></div>
+</div>
+<div class="rtc-panels">
+<section class="rtc-panel"><h2>Inquiries by service</h2>
+{% for item in services %}<div class="rtc-row"><div class="rtc-meta"><span>{{ item.service }}</span><strong>{{ item.count }}</strong></div><div class="rtc-bar"><div class="rtc-fill" style="width:{{ item.percent }}%"></div></div></div>{% empty %}<p>No inquiries in this period.</p>{% endfor %}
+</section>
+<section class="rtc-panel"><h2>Top countries</h2>
+{% for item in countries %}<div class="rtc-row"><div class="rtc-meta"><span>{{ item.country }}</span><strong>{{ item.count }}</strong></div><div class="rtc-bar"><div class="rtc-fill" style="width:{{ item.percent }}%"></div></div></div>{% empty %}<p>No country data available.</p>{% endfor %}
+</section>
+<section class="rtc-panel"><h2>Lead status distribution</h2>
+{% for name, count in status_counts %}<div class="rtc-row"><div class="rtc-meta"><span>{{ name|title }}</span><strong>{{ count }}</strong></div></div>{% empty %}<p>No leads.</p>{% endfor %}
+</section>
+</div>
+<p class="rtc-note">Email alerts: {% if email_enabled %}recipient configured (delivery must be tested){% else %}not configured{% endif %}. <a href="{% url 'admin:core_inquiry_changelist' %}">Manage inquiries</a> · <a href="{% url 'admin:core_rfprequest_changelist' %}">View RFPs</a></p>
+</div>
+{% endblock %}
